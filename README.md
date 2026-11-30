@@ -96,7 +96,7 @@ GET /orders?status=PENDING&limit=50&page_token=<token>
 
 - `client_id`: identificador do cliente, único dentro do parceiro.
 - `side`: `BUY` ou `SELL`. `quantity`: inteiro maior que zero.
-- `Idempotency-Key`: obrigatório no `POST`. O mesmo request repetido com a mesma key devolve a mesma ordem (`200 OK`). A mesma key com corpo diferente devolve `409 Conflict`.
+- `Idempotency-Key`: obrigatório no `POST`. O mesmo request repetido com a mesma key devolve a mesma resposta da primeira vez: mesmo status (`202 Accepted`) e mesmo corpo. A mesma key com corpo diferente devolve `409 Conflict`.
 - `status`: `PENDING`, `PARTIALLY_FILLED`, `FILLED` ou `REJECTED`. `price_cents` = preço de cada execução em centavos; `executed_amount_cents` = soma de quantidade × `price_cents` das execuções.
 - Listagem: `status` obrigatório, `limit` até 100 (padrão 50), da mais recente para a mais antiga. `page_token` é opaco; sem `next_page_token` na resposta, acabou.
 - Erros: corpo `{ "code": "...", "message": "..." }`.
@@ -113,7 +113,7 @@ GET /orders?status=PENDING&limit=50&page_token=<token>
 
 ## Entrega
 
-A solução sobe com `docker compose up` e responde em `http://localhost:8080`. `GET /health` devolve `200` quando o serviço está pronto para receber ordens. O README explica como rodar, as decisões tomadas e os trade-offs.
+A solução sobe com `docker compose up` e responde em `http://localhost:8080`. `GET /health` devolve `200` quando o serviço está pronto para receber ordens e não exige API key. O README explica como rodar, as decisões tomadas e os trade-offs.
 
 Se não der tempo de fazer tudo, priorize e explique no README o que ficou de fora e por quê.
 
