@@ -14,5 +14,6 @@ O `Dockerfile` atual é só um marcador e deve ser substituído. O contêiner re
 | `ASSETS_URL` | `http://assets:8080` |
 | `PUBSUB_URL` | `http://pubsub:8080` |
 
-Você pode ignorar essas variáveis e usar outra configuração, e pode usar outro banco desde que suba junto
-com `docker compose up`.
+Escreva a solução em TypeScript com Node.js, usando como banco o Postgres do compose (`DATABASE_URL`). Você pode
+ignorar essas variáveis e usar outra configuração, e pode acrescentar outros serviços, como um cache ou uma fila,
+desde que subam junto com `docker compose up`.

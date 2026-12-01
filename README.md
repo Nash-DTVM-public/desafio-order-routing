@@ -42,7 +42,7 @@ Um `docker-compose.yml` sobe três serviços de terceiros, cada um com sua docum
 
 **Hoje usamos um único broker, mas existem outros no mercado.**
 
-O compose inclui um Postgres. Você pode usar outro banco, desde que suba junto com `docker compose up`.
+**Stack:** a solução deve ser escrita em **TypeScript com Node.js** e usar como banco o **Postgres** que o compose já inclui. Frameworks e bibliotecas são livres; explique as escolhas no README. Se precisar de outros serviços de infraestrutura, como um cache ou uma fila, acrescente-os ao compose: eles têm de subir junto com `docker compose up`.
 
 ## Como começar
 
@@ -56,7 +56,7 @@ docker compose up --build
 
 As imagens de `broker`, `assets` e `pubsub` (versão `1.0.0`) são baixadas do GitHub Container Registry. Precisa de Docker com Compose v2.
 
-A sua solução entra no mesmo `docker-compose.yml`, no serviço `solution`, que builda a pasta [`solution/`](solution). Coloque ali o código e o seu `Dockerfile` (veja [`solution/README.md`](solution/README.md)). O serviço recebe por variável de ambiente `PORT`, `DATABASE_URL`, `PARTNERS_FILE`, `BROKER_URL`, `ASSETS_URL` e `PUBSUB_URL`, e só sobe depois que Postgres, `broker`, `assets` e `pubsub` estiverem saudáveis. Você pode editar o serviço `solution` à vontade, por exemplo para acrescentar um banco ou um cache.
+A sua solução entra no mesmo `docker-compose.yml`, no serviço `solution`, que builda a pasta [`solution/`](solution). Coloque ali o código e o seu `Dockerfile` (veja [`solution/README.md`](solution/README.md)). O serviço recebe por variável de ambiente `PORT`, `DATABASE_URL`, `PARTNERS_FILE`, `BROKER_URL`, `ASSETS_URL` e `PUBSUB_URL`, e só sobe depois que Postgres, `broker`, `assets` e `pubsub` estiverem saudáveis. Você pode editar o serviço `solution` à vontade, por exemplo para acrescentar um cache ou uma fila.
 
 Só a porta `8080` da sua solução é publicada no host (`http://localhost:8080`). `broker`, `assets`, `pubsub` e o Postgres ficam acessíveis apenas dentro da rede do compose, pelo nome do serviço (ex.: `http://broker:8080`). Quem precisar chamá-los do host pode usar `docker compose exec` ou publicar uma porta no seu próprio compose.
 
