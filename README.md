@@ -136,7 +136,7 @@ Se não der tempo de fazer tudo, priorize e explique no README o que ficou de fo
 
 **Prazo:** 7 dias corridos.
 
-[PREENCHER: como e onde enviar a solução]
+**Como enviar:** crie um repositório **privado** no GitHub com a solução, com o histórico de commits, e, dentro do prazo, convide `[PREENCHER: usuário do GitHub da avaliação]` como colaborador. Não publique a solução em repositório público.
 
 ## Regras e o mundo real
 
