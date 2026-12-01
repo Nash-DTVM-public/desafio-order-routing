@@ -1,0 +1,17 @@
+{
+  "partners": [
+    {
+      "id": "partner-a",
+      "api_keys": [
+        { "key": "ak_test_a_rw_01", "scopes": ["orders:read", "orders:write"] },
+        { "key": "ak_test_a_ro_01", "scopes": ["orders:read"] }
+      ]
+    },
+    {
+      "id": "partner-b",
+      "api_keys": [
+        { "key": "ak_test_b_rw_01", "scopes": ["orders:read", "orders:write"] }
+      ]
+    }
+  ]
+}

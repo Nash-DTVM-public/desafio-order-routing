@@ -46,13 +46,30 @@ O compose inclui um Postgres. Você pode usar outro banco, desde que suba junto 
 
 ## Como começar
 
-[PREENCHER: como obter este kit (clone do repositório) e o comando para subir os serviços fornecidos com o `docker-compose.yml`]
+Clone este repositório e, na raiz, suba tudo com:
 
-[PREENCHER: como a solução do candidato entra no `docker-compose.yml` fornecido (mesmo arquivo, override ou outro meio)]
+```bash
+git clone https://github.com/Nash-DTVM/desafio-order-routing.git
+cd desafio-order-routing
+docker compose up --build
+```
 
-[PREENCHER: portas dos serviços fornecidos (`broker`, `assets`, `pubsub`) acessíveis a partir do host, se houver]
+As imagens de `broker`, `assets` e `pubsub` (versão `1.0.0`) são baixadas do GitHub Container Registry. Precisa de Docker com Compose v2.
 
-[PREENCHER: caminho do `partners.json` no repositório e onde ele é montado no container]
+A sua solução entra no mesmo `docker-compose.yml`, no serviço `solution`, que builda a pasta [`solution/`](solution). Coloque ali o código e o seu `Dockerfile` (veja [`solution/README.md`](solution/README.md)). O serviço recebe por variável de ambiente `PORT`, `DATABASE_URL`, `PARTNERS_FILE`, `BROKER_URL`, `ASSETS_URL` e `PUBSUB_URL`, e só sobe depois que Postgres, `broker`, `assets` e `pubsub` estiverem saudáveis. Você pode editar o serviço `solution` à vontade, por exemplo para acrescentar um banco ou um cache.
+
+Só a porta `8080` da sua solução é publicada no host (`http://localhost:8080`). `broker`, `assets`, `pubsub` e o Postgres ficam acessíveis apenas dentro da rede do compose, pelo nome do serviço (ex.: `http://broker:8080`). Quem precisar chamá-los do host pode usar `docker compose exec` ou publicar uma porta no seu próprio compose.
+
+O arquivo [`partners.json`](partners.json) fica na raiz do repositório e é montado, somente leitura, em `/config/partners.json` no contêiner da solução (variável `PARTNERS_FILE`). O conteúdo é o mesmo descrito em [Parceiros e API keys](#parceiros-e-api-keys).
+
+Para conferir que a solução sobe e aceita uma ordem, rode com ela no ar:
+
+```bash
+scripts/smoke.sh                         # padrão: http://localhost:8080
+scripts/smoke.sh http://localhost:8080   # ou informe outra URL base
+```
+
+O script usa só `bash` e `curl`. Ele chama `GET /health` (espera `200`) e envia um `POST /orders` com a key `ak_test_a_rw_01` e uma `Idempotency-Key` (espera `202` com `id`). Termina com código `0` se passou e `1` se falhou, indicando o passo. É só um teste de fumaça: não cobre todo o contrato.
 
 ## O que construir
 
@@ -117,7 +134,9 @@ A solução sobe com `docker compose up` e responde em `http://localhost:8080`. 
 
 Se não der tempo de fazer tudo, priorize e explique no README o que ficou de fora e por quê.
 
-[PREENCHER: como e onde enviar a solução, e o prazo]
+**Prazo:** 7 dias corridos.
+
+[PREENCHER: como e onde enviar a solução]
 
 ## Regras e o mundo real
 
