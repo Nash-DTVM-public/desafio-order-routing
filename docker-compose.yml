@@ -23,7 +23,7 @@ services:
       retries: 30
 
   pubsub:
-    image: ghcr.io/nash-dtvm/desafio-order-routing-pubsub:1.0.0
+    image: ghcr.io/nash-dtvm-public/desafio-order-routing-pubsub:1.0.0
     environment:
       <<: *db
       PORT: "8080"
@@ -32,7 +32,7 @@ services:
         condition: service_healthy
 
   assets:
-    image: ghcr.io/nash-dtvm/desafio-order-routing-assets:1.0.0
+    image: ghcr.io/nash-dtvm-public/desafio-order-routing-assets:1.0.0
     environment:
       <<: *db
       PORT: "8080"
@@ -44,7 +44,7 @@ services:
         condition: service_healthy
 
   broker:
-    image: ghcr.io/nash-dtvm/desafio-order-routing-broker:1.0.0
+    image: ghcr.io/nash-dtvm-public/desafio-order-routing-broker:1.0.0
     environment:
       <<: *db
       PORT: "8080"

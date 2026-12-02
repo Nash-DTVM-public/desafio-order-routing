@@ -49,7 +49,7 @@ Um `docker-compose.yml` sobe três serviços de terceiros, cada um com sua docum
 Clone este repositório e, na raiz, suba tudo com:
 
 ```bash
-git clone https://github.com/Nash-DTVM/desafio-order-routing.git
+git clone https://github.com/Nash-DTVM-public/desafio-order-routing.git
 cd desafio-order-routing
 docker compose up --build
 ```
