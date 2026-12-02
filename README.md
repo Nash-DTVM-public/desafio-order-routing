@@ -149,6 +149,7 @@ O serviço vai rodar em produção, com dinheiro de clientes. Algumas coisas que
 - Os parceiros são concorrentes entre si. Nenhuma informação de um pode chegar a outro.
 - O broker pode rejeitar uma ordem ou executá-la em partes.
 - O broker é um serviço de terceiro e pode apresentar instabilidade. Também limita o número de requests por minuto.
+- Os dados do broker podem vir inconsistentes por um tempo. Uma ordem com problema não pode atrasar as outras.
 - Os valores executados são conferidos com o extrato do broker, ao centavo.
 - O serviço pode ser reiniciado a qualquer momento. Nenhuma ordem pode ser perdida nem executada em duplicidade.
 - Só podem ser negociados ativos listados e não suspensos. A lista muda ao longo do dia: ativos são listados, suspensos e reativados.
