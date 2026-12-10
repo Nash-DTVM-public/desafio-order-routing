@@ -148,6 +148,7 @@ O serviço vai rodar em produção, com dinheiro de clientes. Algumas coisas que
 - Quando não recebem resposta, os parceiros reenviam o mesmo request.
 - Os parceiros são concorrentes entre si. Nenhuma informação de um pode chegar a outro.
 - O broker pode rejeitar uma ordem ou executá-la em partes.
+- Se o broker recusar o envio de uma ordem com um erro permanente (`4xx`, exceto `429`), repetir não adianta: a ordem passa a `REJECTED` e, numa venda, a quantidade reservada volta a ficar disponível.
 - O broker é um serviço de terceiro e pode apresentar instabilidade. Também limita o número de requests por minuto.
 - Os dados do broker podem vir inconsistentes por um tempo. Uma ordem com problema não pode atrasar as outras.
 - Os valores executados são conferidos com o extrato do broker, ao centavo.
